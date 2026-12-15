@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07080a" />
+    <meta
+      name="description"
+      content="MELAT Beyond the Code. Portfolio of Melat Mulubrhan, Software Engineering student at Adama Science and Technology University (ASTU) building full-stack web software."
+    />
+    <meta property="og:title" content="MELAT — Beyond the Code | Melat Mulubrhan" />
+    <meta
+      property="og:description"
+      content="Software Engineering student at ASTU crafting interactive interfaces, e-commerce platforms, and full-stack web products."
+    />
+    <meta property="og:type" content="website" />
+    <title>MELAT  Beyond the Code | Melat Mulubrhan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('melat-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
