@@ -11,6 +11,7 @@ import {
   isNpcBlocked,
   isOnRoad,
   isWorldWalkable,
+  isHouseWalkable,
 } from './worldNavigation.js';
 
 describe('3D world navigation', () => {
@@ -67,5 +68,16 @@ describe('3D world navigation', () => {
       expect(isWorldWalkable(building.door[0], building.door[1], 0.85)).toBe(true);
       expect(isWorldWalkable(building.approach[0], building.approach[1], 0.85)).toBe(true);
     }
+  });
+
+  it('blocks house walls, closed doors, furniture and map boundaries', () => {
+    expect(isHouseWalkable(0, 11)).toBe(true);
+    expect(isHouseWalkable(-21, 0)).toBe(false);
+    expect(isHouseWalkable(0, 15)).toBe(false);
+    expect(isHouseWalkable(0, 15, 0.72, { entrance: false })).toBe(false);
+    expect(isHouseWalkable(0, 15, 0.72, { entrance: true })).toBe(true);
+    expect(isHouseWalkable(-12.9, 0, 0.72, { workroom: false })).toBe(false);
+    expect(isHouseWalkable(-12.9, 0, 0.72, { workroom: true })).toBe(true);
+    expect(isHouseWalkable(-8.2, 4.2)).toBe(false);
   });
 });

@@ -607,12 +607,12 @@
 
 .dw-mode-switch {
   position: absolute;
-  left: 50%;
-  bottom: 20px;
+  left: 12px;
+  bottom: 12px;
   z-index: 6;
   display: flex;
   gap: 4px;
-  transform: translateX(-50%);
+  transform: none;
   padding: 5px;
   border: 1px solid rgba(255,255,255,.75);
   border-radius: 999px;
@@ -652,6 +652,139 @@
   cursor: pointer;
 }
 .dw-prompt-secondary { bottom: 82px; }
+.dw-showroom-head {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  right: 18px;
+  z-index: 8;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  color: #f8f5ed;
+  pointer-events: none;
+  text-shadow: 0 2px 18px rgba(12, 18, 24, 0.38);
+}
+.dw-showroom-head > * { pointer-events: auto; }
+.dw-showroom-head strong {
+  display: block;
+  margin-top: 3px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(20px, 2.2vw, 34px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.dw-showroom-kicker {
+  display: block;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  opacity: 0.72;
+}
+.dw-showroom-actions { display: flex; gap: 8px; }
+.dw-showroom-actions button {
+  height: 40px;
+  border: 1px solid rgba(255,255,255,.42);
+  border-radius: 999px;
+  background: rgba(20,27,34,.64);
+  color: #fff;
+  padding: 0 14px;
+  backdrop-filter: blur(14px);
+  font: 800 12px/1 var(--dw-font);
+  cursor: pointer;
+}
+.dw-showroom-actions button:first-child { width: 40px; padding: 0; }
+.dw-profile-card {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 218px;
+  padding: 8px 12px 8px 8px;
+  border: 1px solid rgba(255,255,255,.42);
+  border-radius: 999px;
+  background: rgba(20,27,34,.72);
+  color: #fff;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 28px rgba(10,15,20,.22);
+}
+.dw-profile-card img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 35%;
+  border: 2px solid rgba(255,255,255,.78);
+}
+.dw-profile-card div { display: grid; gap: 2px; }
+.dw-profile-card strong { font-size: 12px; }
+.dw-profile-card span { font-size: 9px; opacity: .68; text-transform: uppercase; letter-spacing: .08em; }
+.dw-project-rail {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  z-index: 8;
+  display: flex;
+  gap: 8px;
+  max-width: calc(100% - 260px);
+  overflow-x: auto;
+  padding: 6px;
+  border: 1px solid rgba(255,255,255,.32);
+  border-radius: 18px;
+  background: rgba(20,27,34,.68);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 14px 34px rgba(10,15,20,.24);
+}
+.dw-project-rail button {
+  position: relative;
+  width: 112px;
+  min-width: 112px;
+  height: 82px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 12px;
+  padding: 0;
+  background: #252d34;
+  color: #fff;
+  cursor: pointer;
+  text-align: left;
+}
+.dw-project-rail button.is-visited { border-color: #d8bc78; }
+.dw-project-rail button img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  filter: saturate(.72) contrast(.96);
+  transition: transform .35s ease, filter .35s ease;
+}
+.dw-project-rail button:hover img { transform: scale(1.05); filter: saturate(1) contrast(1); }
+.dw-project-name,
+.dw-project-number {
+  position: absolute;
+  z-index: 2;
+  text-shadow: 0 2px 8px rgba(0,0,0,.72);
+}
+.dw-project-name {
+  left: 8px;
+  right: 8px;
+  bottom: 7px;
+  font-size: 10px;
+  font-weight: 900;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dw-project-number {
+  top: 6px;
+  left: 7px;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
 .dw-house-profile {
   width: 184px;
   height: 184px;
@@ -752,6 +885,16 @@
   .dw-status { min-width: 0; }
   .dw-panel-body h2 { font-size: 22px; }
   .dw-stick { width: 118px; height: 118px; }
+  .dw-showroom-head { top: 10px; left: 10px; right: 10px; }
+  .dw-profile-card { left: 10px; bottom: 112px; min-width: 0; }
+  .dw-profile-card span { display: none; }
+  .dw-project-rail {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    max-width: none;
+  }
+  .dw-project-rail button { width: 92px; min-width: 92px; height: 74px; }
   .dw-action { width: 78px; height: 78px; }
   .dw-fallback-list { grid-template-columns: repeat(2, minmax(100px, 1fr)); }
   .dw-fallback-list button:last-child { grid-column: 1 / -1; }

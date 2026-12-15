@@ -1,5 +1,25 @@
 export const WORLD_SIZE = 96;
 
+export const HOUSE_BOUNDS = {
+  width: 42,
+  depth: 30,
+  left: -21,
+  right: 21,
+  front: 15,
+  back: -15,
+};
+
+export const HOUSE_FURNITURE = [
+  { center: [-8.2, 4.2], half: [4.8, 1.8] },
+  { center: [8.2, 4.2], half: [4.8, 1.8] },
+  { center: [-3.4, 8], half: [1.7, 1.55] },
+  { center: [3.4, 8], half: [1.7, 1.55] },
+  { center: [0, 1.4], half: [2.6, 1.5] },
+  { center: [15, -8], half: [4.5, 1.8] },
+  { center: [-16.5, -8], half: [1.2, 3.8] },
+  { center: [16.5, 5], half: [1.2, 3.8] },
+];
+
 export const LOCATIONS = [
   { id: 'goomel', position: [-30, 0, -30], front: [0, 0, 1] },
   { id: 'pink-fashion', position: [0, 0, -30], front: [0, 0, 1] },
@@ -105,4 +125,29 @@ export function isWorldWalkable(x, z, radius = 0.75) {
 
 export function isBridgeWalkable(x, z) {
   return (Math.abs(z) < 7.5 && x >= 38.5 && x <= 49.5);
+}
+
+export function isHouseWalkable(x, z, radius = 0.72, doors = {}) {
+  const { left, right, front, back } = HOUSE_BOUNDS;
+  if (x < left + radius || x > right - radius || z < back + radius || z > front - radius) {
+    if (doors.entrance && z >= front - 1.2 && z <= front + 1.2 && Math.abs(x) < 2.4) return true;
+    return false;
+  }
+
+  if (Math.abs(x + 12.9) < 0.18 + radius) {
+    if (!(z > -2.2 && z < 2.2) || !doors.workroom) return false;
+  }
+  if (Math.abs(x - 12.9) < 0.18 + radius) {
+    if (!(z > -2.2 && z < 2.2) || !doors.gallery) return false;
+  }
+
+  return !HOUSE_FURNITURE.some(({ center, half }) => {
+    const dx = Math.abs(x - center[0]);
+    const dz = Math.abs(z - center[1]);
+    if (dx > half[0] + radius || dz > half[1] + radius) return false;
+    if (dx <= half[0] || dz <= half[1]) return true;
+    const ox = dx - half[0];
+    const oz = dz - half[1];
+    return ox * ox + oz * oz <= radius * radius;
+  });
 }
