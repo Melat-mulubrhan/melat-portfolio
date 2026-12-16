@@ -144,7 +144,7 @@ export default function App() {
           )}
 
           <main id="main-content">
-            <Hero />
+            <Hero onOpenWorld={openWorld} />
             <About />
             <Journey onSelectProjectById={openProjectById} />
             <Projects onOpenProject={setSelectedProject} />

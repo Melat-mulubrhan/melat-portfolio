@@ -28,7 +28,7 @@ function EditorialPortrait() {
   )
 }
 
-export default function Hero() {
+export default function Hero({ onOpenWorld }) {
   const [roleIndex, setRoleIndex] = useState(0)
   const heroRef = useRef(null)
 
@@ -134,6 +134,14 @@ export default function Hero() {
               <span>Contact Me</span>
               <ArrowIcon diagonal />
             </a>
+            <button
+              className="button button--world"
+              type="button"
+              onClick={onOpenWorld}
+            >
+              <span>Explore Digital World</span>
+              <i className="bi bi-compass" aria-hidden="true" />
+            </button>
           </div>
 
           <div className="hero-socials" aria-label="Social profiles">

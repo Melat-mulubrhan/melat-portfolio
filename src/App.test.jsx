@@ -3,6 +3,15 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import App from './App.jsx'
 
+vi.mock('./components/digital-world/DigitalWorld.jsx', () => ({
+  default: ({ title, onExit, exitLabel }) => (
+    <section role="application" aria-label={title}>
+      <h2>Developer Universe</h2>
+      <button type="button" onClick={onExit}>{exitLabel}</button>
+    </section>
+  ),
+}))
+
 describe('MELAT — Beyond the Code Portfolio', () => {
   it('renders identity, storytelling chapters, real links, and all five projects', () => {
     render(<App />)
@@ -14,6 +23,7 @@ describe('MELAT — Beyond the Code Portfolio', () => {
 
     expect(screen.getByRole('link', { name: /view projects/i })).toHaveAttribute('href', '#projects')
     expect(screen.getByRole('link', { name: /contact me/i })).toHaveAttribute('href', '#contact')
+    expect(screen.getByRole('button', { name: /explore digital world/i })).toBeInTheDocument()
 
     const githubLinks = screen.getAllByRole('link', { name: /github/i })
     expect(
@@ -57,6 +67,18 @@ describe('MELAT — Beyond the Code Portfolio', () => {
       'href',
       'tel:+251978908014'
     )
+  })
+
+  it('opens the existing Digital World experience from the Hero action', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+
+    await user.click(screen.getByRole('button', { name: /explore digital world/i }))
+
+    expect(await screen.findByRole('application', { name: /my digital world/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Developer Universe' })).toBeInTheDocument()
+    scrollTo.mockRestore()
   })
 
   it('toggles between dark and light themes and persists choice', async () => {

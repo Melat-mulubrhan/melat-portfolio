@@ -805,11 +805,34 @@ textarea:focus-visible {
 }
 
 .hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
   margin-bottom: 24px;
+}
+
+.hero-actions .button {
+  min-width: 0;
+  padding: 0 14px;
+  white-space: nowrap;
+}
+
+.button--world {
+  border-color: rgba(135, 164, 143, 0.42);
+  background: linear-gradient(135deg, rgba(54, 78, 64, 0.54), rgba(17, 26, 22, 0.96));
+  color: #c4d2c4;
+  box-shadow: inset 0 1px 0 rgba(206, 220, 204, 0.08);
+}
+
+.button--world:hover {
+  border-color: rgba(174, 193, 159, 0.72);
+  background: linear-gradient(135deg, rgba(67, 94, 75, 0.7), rgba(22, 33, 27, 0.98));
+}
+
+.button--world i {
+  color: #c9ab72;
+  font-size: 15px;
+  line-height: 1;
 }
 
 .hero-socials {
@@ -2287,6 +2310,21 @@ textarea:focus-visible {
 
   .hero-intro {
     font-size: 15px;
+  }
+
+  .hero-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .hero-actions .button {
+    min-height: 48px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .hero-actions .button--world {
+    grid-column: 1 / -1;
   }
 
   .journey-stage-card {
