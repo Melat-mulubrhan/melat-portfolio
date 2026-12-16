@@ -299,7 +299,7 @@ export const projects = [
       ]
     },
     githubUrl: 'https://github.com/Melat-mulubrhan/online-market',
-    liveUrl: 'https://pink-shoping-store.netlify.app/',
+     liveUrl: "https://online-market-roan.vercel.app",
     screenshots: [
       {
         src: '/images/projects/pink-fashion-collection.png?v=20261215-current',
