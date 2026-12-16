@@ -2,8 +2,7 @@
 
 A personal portfolio showcasing my journey as a Software Engineering student, my technical skills, and the projects I build.
 
-🌐 **Live Portfolio:** https://melat-portfolio-2026.netlify.app/
-
+🌐 **Live Portfolio:**  https://melat-portfolio-hazel.vercel.app
 ## About
 
 I'm a Software Engineering student passionate about web development and building practical, user-friendly applications. This portfolio highlights my projects, experience, skills, and ongoing growth as a developer.
