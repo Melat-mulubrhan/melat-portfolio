@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import TouchPad from './TouchPad.jsx';
 import { THEME_ORDER, THEMES } from './layout.js';
 import { isExternalUrl, normalizeProjects, splitParagraphs } from './projectUtils.js';
 import { isVisited, useProgress } from './progress.js';
@@ -158,7 +159,7 @@ function supportsWebGL() {
 export default function DigitalWorld({
   projects = [],
   title = 'Digital World',
-  intro = 'Explore the 3D city, enter the developer house, open doors, and discover the project gallery.',
+  intro = 'Walk through a cinematic developer universe. Discover the studio and open interactive project exhibitions.',
   height = 'min(80vh, 720px)',
   storageKey,
   persist = true,
@@ -173,18 +174,23 @@ export default function DigitalWorld({
   const projectsById = useMemo(() => new Map(cleanProjects.map((project) => [project.id, project])), [cleanProjects]);
   const { visited, visit } = useProgress({ storageKey, enabled: persist });
 
-  const [started] = useState(true);
+  const [started, setStarted] = useState(false);
   const [openId, setOpenId] = useState(null);
   const [showIndex, setShowIndex] = useState(false);
+  const [nearId, setNearId] = useState(null);
+  const [playerPosition, setPlayerPosition] = useState({ x: 0, z: 28 });
   const [isTouch, setIsTouch] = useState(false);
   const [moveVector, setMoveVector] = useState({ x: 0, y: 0 });
   const [resetKey, setResetKey] = useState(0);
   const [sceneReady, setSceneReady] = useState(false);
   const [webglAvailable, setWebglAvailable] = useState(true);
   const [timeMode, setTimeMode] = useState('day');
+  const [driveMode, setDriveMode] = useState(false);
+  const [carNear, setCarNear] = useState(false);
+  const [showRoadGuide, setShowRoadGuide] = useState(true);
   const rootRef = useRef(null);
 
-  const running = false;
+  const running = started && !openId && !showIndex;
   const touchVisible = touchControls === 'auto' ? isTouch : Boolean(touchControls);
 
   useEffect(() => {
@@ -234,6 +240,11 @@ export default function DigitalWorld({
     setOpenId(id);
   }, [projectsById, visit]);
 
+   const startGame = () => {
+     setStarted(true);
+     requestAnimationFrame(() => rootRef.current?.focus({ preventScroll: true }));
+   };
+
   const openData = openId ? projectsById.get(openId) : null;
   const rootClass = ['dw-root', 'dw-root-3d', touchVisible ? 'has-touch' : '', className].filter(Boolean).join(' ');
 
@@ -270,17 +281,25 @@ export default function DigitalWorld({
       onKeyDown={(event) => {
         if (event.key === 'Escape' && openId) setOpenId(null);
         if (event.key === 'Escape' && showIndex) setShowIndex(false);
+        if (event.code === 'KeyC' && !event.repeat) {
+          event.preventDefault();
+          setDriveMode((mode) => mode ? false : (carNear ? true : mode));
+        }
       }}
     >
       <Suspense fallback={null}>
         <World3D
           projects={cleanProjects}
-          showroom
           visited={visited}
           running={running}
           moveVector={moveVector}
           resetKey={resetKey}
+          onNearChange={setNearId}
           onOpenProject={openProject}
+          onPlayerMove={setPlayerPosition}
+          driveMode={driveMode}
+          onCarNearChange={setCarNear}
+          onCarMove={setPlayerPosition}
           timeMode={timeMode}
           onReady={() => setSceneReady(true)}
         />
@@ -293,41 +312,108 @@ export default function DigitalWorld({
         </div>
       )}
 
-      <header className="dw-showroom-head">
-        <div>
-          <span className="dw-showroom-kicker">SELECTED WORK · 2026</span>
-          <strong>Selected Work</strong>
-        </div>
-        <div className="dw-showroom-actions">
-          <button type="button" onClick={() => setTimeMode((mode) => (mode === 'day' ? 'night' : 'day'))}>
-            <i className={`bi ${timeMode === 'day' ? 'bi-moon-stars-fill' : 'bi-sun-fill'}`} aria-hidden="true" />
-          </button>
-          {onExit && <button type="button" onClick={onExit}>Close <i className="bi bi-x-lg" aria-hidden="true" /></button>}
-        </div>
-      </header>
+      {started && (
+        <>
+          <header className="dw-universe-head">
+            <div>
+              <span>DEVELOPER UNIVERSE · 2026</span>
+              <strong>Melat Mulubrhan</strong>
+            </div>
+            <nav className="dw-universe-actions" aria-label="World controls">
+              <button type="button" onClick={() => setShowIndex(true)} aria-label="Open project directory">
+                <i className="bi bi-grid-3x3-gap-fill" aria-hidden="true" />
+              </button>
+              <button type="button" onClick={() => setTimeMode((mode) => (mode === 'day' ? 'night' : 'day'))} aria-label="Change environment lighting">
+                <i className={`bi ${timeMode === 'day' ? 'bi-moon-stars-fill' : 'bi-sun-fill'}`} aria-hidden="true" />
+              </button>
+              {onExit && <button type="button" className="dw-universe-close" onClick={onExit}>Exit <i className="bi bi-x-lg" aria-hidden="true" /></button>}
+            </nav>
+          </header>
 
-      <div className="dw-profile-card">
-        <img src="/melat-classic-github-avatar.jpg?v=20261214" alt="Melat Mulubrhan" />
-        <div>
-          <strong>Melat Mulubrhan</strong>
-          <span>Software Engineering Student</span>
-        </div>
-      </div>
+          <div className="dw-universe-identity">
+            <img src="/melat-classic-github-avatar.jpg?v=20261214" alt="Melat Mulubrhan" />
+            <div>
+              <strong>Melat Mulubrhan</strong>
+              <span>Software Engineering Student · ASTU</span>
+            </div>
+          </div>
 
-      <nav className="dw-project-rail" aria-label="Featured projects">
-        {cleanProjects.map((project, index) => (
-          <button
-            type="button"
-            key={project.id}
-            className={isVisited(visited, project.id) ? 'is-visited' : ''}
-            onClick={() => openProject(project.id)}
-          >
-            <span className="dw-project-number">{String(index + 1).padStart(2, '0')}</span>
-            {project.image?.src && <img src={project.image.src} alt="" loading="lazy" />}
-            <span className="dw-project-name">{project.title}</span>
-          </button>
-        ))}
-      </nav>
+          {nearId && projectsById.get(nearId) && (
+            <button type="button" className="dw-universe-prompt" onClick={() => openProject(nearId)}>
+              <span>{touchVisible ? 'TAP' : 'E'}</span>
+              <strong>Explore {projectsById.get(nearId).title}</strong>
+            </button>
+          )}
+
+          {!driveMode && carNear && (
+            <button type="button" className="dw-car-prompt" onClick={() => setDriveMode(true)}>
+              <i className="bi bi-car-front-fill" aria-hidden="true" />
+              <span><small>VEHICLE</small><strong>Enter the car</strong></span>
+              <kbd>{touchVisible ? 'TAP' : 'C'}</kbd>
+            </button>
+          )}
+
+          {started && (
+            <div className="dw-vehicle-dock" role="group" aria-label="Movement mode">
+              <button type="button" className={!driveMode ? 'active' : ''} onClick={() => setDriveMode(false)}>
+                <i className="bi bi-person-walking" aria-hidden="true" /> Walk
+              </button>
+              <button type="button" className={driveMode ? 'active' : ''} onClick={() => setDriveMode(true)}>
+                <i className="bi bi-car-front-fill" aria-hidden="true" /> {driveMode ? 'Driving' : 'Drive'}
+              </button>
+              {driveMode && <button type="button" className="dw-car-exit" onClick={() => setDriveMode(false)}>Exit car</button>}
+            </div>
+          )}
+
+          {showRoadGuide && (
+            <div className="dw-road-guide" role="complementary" aria-label="Visitor driving instructions">
+              <button type="button" className="dw-road-guide-close" onClick={() => setShowRoadGuide(false)} aria-label="Close visitor guide">
+                <i className="bi bi-x-lg" aria-hidden="true" />
+              </button>
+              <span className="dw-road-guide-label"><i className="bi bi-signpost-2-fill" aria-hidden="true" /> VISITOR GUIDE</span>
+              <strong>{driveMode ? 'Follow the illuminated road' : 'Visit houses, pond & horse'}</strong>
+              <div className="dw-road-guide-keys">
+                <span><kbd>W</kbd><kbd>S</kbd> Forward / reverse</span>
+                <span><kbd>A</kbd><kbd>D</kbd> Steer</span>
+                <span><kbd>C</kbd> Enter / exit car</span>
+              </div>
+            </div>
+          )}
+
+          {touchVisible && running && (
+            <TouchPad
+              onMove={setMoveVector}
+              onAction={() => {
+                if (driveMode) setDriveMode(false);
+                else if (carNear) setDriveMode(true);
+                else if (nearId) openProject(nearId);
+              }}
+              ready={Boolean(driveMode || carNear || nearId)}
+              actionLabel={driveMode ? 'Exit car' : carNear ? 'Enter car' : nearId ? 'Explore' : 'Move'}
+            />
+          )}
+        </>
+      )}
+
+      {!started && (
+        <div className="dw-overlay dw-universe-intro">
+          <section className="dw-universe-start" role="dialog" aria-label="Enter the Developer Universe">
+            <div className="dw-universe-mark">M / 01</div>
+            <p className="dw-universe-eyebrow">INTERACTIVE PORTFOLIO</p>
+            <h2>Developer Universe</h2>
+            <p>Explore a cinematic architectural world built around software, identity and selected work.</p>
+            <div className="dw-universe-controls">
+              <span><kbd>WASD</kbd> Move</span>
+              <span><kbd>SHIFT</kbd> Run</span>
+              <span><kbd>DRAG</kbd> Look</span>
+              <span><kbd>E</kbd> Explore</span>
+            </div>
+            <button type="button" className="dw-universe-enter" onClick={startGame}>
+              Enter the universe <i className="bi bi-arrow-right" aria-hidden="true" />
+            </button>
+          </section>
+        </div>
+      )}
 
       {openData && <ProjectPanel project={openData} theme={THEMES[openData.theme]} onClose={() => setOpenId(null)} />}
       {showIndex && (
@@ -335,7 +421,10 @@ export default function DigitalWorld({
           projects={cleanProjects}
           visited={visited}
           onClose={() => setShowIndex(false)}
-          onSelect={(id) => openProject(id)}
+          onSelect={(id) => {
+            setShowIndex(false);
+            openProject(id);
+          }}
         />
       )}
     </div>

@@ -6,6 +6,8 @@ export const identity = {
   title: 'Software Engineering Student at Adama Science and Technology University (ASTU)',
   location: 'Adama, Ethiopia',
   email: 'melhadiya10@gmail.com',
+  phone: '+251978908014',
+  phoneHref: 'tel:+251978908014',
   github: 'https://github.com/Melat-mulubrhan',
   githubHandle: 'github.com/Melat-mulubrhan',
   linkedin: 'https://linkedin.com/in/melat-mulubrhan-557605448',
@@ -64,7 +66,7 @@ export const journeyMilestones = [
     id: 'foundations',
     step: '01',
     period: 'Web Foundations',
-    tag: 'HTML · CSS · JavaScript',
+    tag: 'HTML · CSS · Bootstrap · JavaScript',
     title: 'First Interfaces & Pink Fashion',
     summary:
       'Started learning web development from scratch with semantic HTML, CSS grid layouts, and client-side JavaScript—shipping my first online CV and the multi-page Pink Fashion storefront.',
@@ -107,10 +109,10 @@ export const journeyMilestones = [
     id: 'beyond-code',
     step: '05',
     period: 'Present',
-    tag: 'React · Vite · Motion · Vitest',
+    tag: 'Astro · Preact · Three.js',
     title: 'Melat — Beyond the Code',
     summary:
-      'Unifying my projects, technical foundations, and real product screenshots inside an expressive React + Vite portfolio backed by automated component testing.',
+      'Unifying my projects, technical foundations, and real product screenshots inside an expressive Astro, Preact, and Three.js portfolio.',
     artifact: 'Built for editorial clarity, motion craft, and accessibility.',
     projectRef: 'personal-portfolio'
   }
@@ -269,55 +271,63 @@ export const projects = [
   {
     id: 'pink-fashion',
     name: 'Pink Fashion',
-    subtitle: 'Pink Fashion Store · Multi-Page Online Boutique',
+    subtitle: "Girl's Shop · Online Fashion Boutique",
     category: 'Frontend',
     status: 'Live',
     year: '2025',
     shortDescription:
-      'A multi-page responsive online fashion boutique organized across Dresses, Shoes, Bags, and Accessories with account and order pages.',
+      'A responsive fashion storefront with dresses, shoes, bags, accessories, account pages, and an online collection.',
     technologies: ['HTML', 'CSS', 'JavaScript', 'Netlify'],
     features: [
-      'Dedicated Home, Collection, About Us, Contact, Sign Up, and Order pages',
-      'Responsive CSS grid gallery segmented into Dresses, Shoes, Bags, and Accessories',
-      'Sticky top navigation with smooth anchor scrolling across product categories',
-      'Deployed live on Netlify for public access across desktop and mobile viewports'
+      'Dedicated Home, Collection, About Us, Contact, and Sign Up pages',
+      'Responsive navigation and four-category fashion collection',
+      'Live product cards for dresses, shoes, bags, and accessories',
+      'Sign-up prompt before continuing to the shopping experience',
+      'Updated contact page with phone 0978809014 and email pinkshop515@gmail.com',
+      'Live public deployment on Netlify'
     ],
     caseStudy: {
       overview:
-        'Pink Fashion Store is an early frontend e-commerce project focused on multi-page navigation, visual merchandising, and responsive product grids across four fashion categories.',
+        'Pink Fashion Store is a multi-page fashion storefront branded “Girl’s Shop.” The live site includes a welcome homepage and a collection page for dresses, shoes, bags, and accessories.',
       architecture:
-        'Static multi-page web application built with HTML5, CSS3 grid layouts, and client-side JavaScript, hosted on Netlify.',
+        'Static multi-page frontend built with HTML, CSS, and client-side JavaScript, with Netlify hosting.',
       highlights: [
-        'Organized catalog showcasing dresses, shoes, bags, and accessories in responsive CSS Grid rows',
-        'Complete multi-page site structure including collection browsing, customer signup, and order pages',
-        'Publicly deployed and accessible on Netlify'
+        'Catalog sections for Dresses, Shoes, Bags, and Accessories',
+        'Multi-page navigation across Home, Collection, About Us, Contact, and Sign Up',
+        'Responsive fashion catalog interface',
+        'Publicly deployed live experience on Netlify'
       ]
     },
     githubUrl: 'https://github.com/Melat-mulubrhan/online-market',
     liveUrl: 'https://pink-shoping-store.netlify.app/',
     screenshots: [
       {
-        src: '/images/projects/pink-fashion-collection.png',
-        alt: 'Pink Fashion Store collection page with category buttons and dresses grid',
-        caption: 'Categorized Fashion Collection Grid'
+        src: '/images/projects/pink-fashion-collection.png?v=20261215-current',
+        alt: 'Updated Pink Fashion Store collection page showing dresses, shoes, bags, and accessories',
+        caption: 'Live Updated Collection'
       },
       {
-        src: '/images/projects/pink-fashion-home.png',
-        alt: 'Pink Fashion Store homepage hero and navigation bar',
-        caption: 'Boutique Landing Page'
+        src: '/images/projects/pink-fashion-home.png?v=20261215-current',
+        alt: 'Updated Pink Fashion Store homepage with Girl’s Shop navigation',
+        caption: 'Live Updated Homepage'
+      },
+      {
+        src: '/images/projects/pink-fashion-contact.png?v=20261215-contact',
+        alt: 'Updated Pink Fashion Store contact page with current phone and email',
+        caption: 'Updated Contact Details'
       }
     ]
   },
   {
     id: 'personal-portfolio',
     name: 'Personal Portfolio',
-    subtitle: 'MELAT — Beyond the Code · React & Vite Experience',
+    subtitle: 'MELAT — Beyond the Code · Astro, Preact & Three.js Experience',
     category: 'Frontend',
     status: 'Live',
     year: '2026',
     shortDescription:
-      'This portfolio—evolved from my first HTML CV into an interactive React + Vite editorial showcase with scroll-driven storytelling, dual themes, and case studies.',
-    technologies: ['React', 'Vite', 'Motion', 'JavaScript', 'CSS', 'Vitest'],
+      'This portfolio—evolved from my first HTML CV into an interactive Astro, Preact, and Three.js editorial showcase with scroll-driven storytelling, dual themes, and a 3D developer universe.',
+    technologies: ['Astro', 'Preact', 'Three.js', 'JavaScript', 'CSS', 'Vitest'],
     features: [
       'Original dark obsidian and warm ivory editorial art direction with light theme toggle',
       'Kinetic hero typography paired with an interactive pointer-reactive digital sculpture',
@@ -326,9 +336,9 @@ export const projects = [
     ],
     caseStudy: {
       overview:
-        'MELAT — Beyond the Code brings together my academic background at ASTU, my practical project work, and real interface screenshots inside an original, editorial-inspired React experience.',
+        'MELAT — Beyond the Code brings together my academic background at ASTU, my practical project work, and real interface screenshots inside an original, editorial-inspired Astro and Preact experience with Three.js environments.',
       architecture:
-        'Modular React 19 + Vite frontend built around separated content schemas, Motion for React scroll/layout choreography, CSS custom-property theming, and Vitest component tests.',
+        'Astro and Preact frontend with Three.js 3D environments, CSS custom-property theming, and Vitest component tests.',
       highlights: [
         'Custom interactive hero architecture visual with reduced-motion and mobile fallbacks',
         'Verified test coverage across navigation, theme toggling, modal case studies, and contact validation',
@@ -354,7 +364,7 @@ export const skillCategories = [
     number: '01',
     title: 'Frontend development',
     description: 'Structuring responsive layouts, accessible navigation, and interactive browser interfaces.',
-    skills: ['HTML', 'CSS', 'JavaScript', 'React', 'Vite', 'Responsive Design']
+    skills: ['HTML', 'CSS', 'Bootstrap', 'JavaScript', 'React', 'Vite', 'Responsive Design']
   },
   {
     id: 'backend',

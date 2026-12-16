@@ -54,6 +54,14 @@ export function MailIcon({ size = 16 }) {
   )
 }
 
+export function PhoneIcon({ size = 16 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M8.2 3.5l2.1 4.1-1.5 1.5c1.1 2.5 3.1 4.5 5.6 5.6l1.5-1.5 4.1 2.1v2.2c0 1.1-.9 2-2 2C10.2 19.5 4.5 13.8 4.5 6v-.5c0-1.1.9-2 2-2h1.7z" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
 export function SunIcon({ size = 16 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">

@@ -52,6 +52,11 @@ describe('MELAT — Beyond the Code Portfolio', () => {
       'href',
       'mailto:melhadiya10@gmail.com'
     )
+    expect(screen.getByText('+251978908014')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /call melat/i })).toHaveAttribute(
+      'href',
+      'tel:+251978908014'
+    )
   })
 
   it('toggles between dark and light themes and persists choice', async () => {
@@ -128,7 +133,7 @@ describe('MELAT — Beyond the Code Portfolio', () => {
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
   })
 
-  it('validates required contact fields and never claims a message was sent', async () => {
+  it('validates required contact fields and reports missing EmailJS configuration', async () => {
     const user = userEvent.setup()
     render(<App />)
 
@@ -144,7 +149,8 @@ describe('MELAT — Beyond the Code Portfolio', () => {
     await user.type(within(form).getByLabelText(/message/i), 'Hello Melat')
     await user.click(screen.getByRole('button', { name: /send message/i }))
 
-    expect(screen.getByRole('status')).toHaveTextContent(/email delivery is not configured/i)
+    expect(screen.getByRole('status')).toHaveTextContent(/temporarily unavailable/i)
+    expect(screen.getByRole('status')).toHaveTextContent('VITE_EMAILJS_SERVICE_ID')
     expect(screen.getByRole('status')).not.toHaveTextContent(/sent successfully/i)
   })
 })

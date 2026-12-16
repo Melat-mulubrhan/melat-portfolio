@@ -198,7 +198,7 @@ export default function App() {
             <div className="footer-bottom">
               <small>
                 © {new Date().getFullYear()} {identity.name}. Crafted with
-                React, Vite & Motion.
+                Astro, Preact & Three.js.
               </small>
               <small>{identity.location}</small>
             </div>

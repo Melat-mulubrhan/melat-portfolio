@@ -151,3 +151,73 @@ export function isHouseWalkable(x, z, radius = 0.72, doors = {}) {
     return ox * ox + oz * oz <= radius * radius;
   });
 }
+
+export const DEVELOPER_UNIVERSE_STATIONS = [
+  [-23, -5],
+  [-15, -22],
+  [15, -22],
+  [23, -5],
+  [0, 20],
+];
+
+export const DEVELOPER_UNIVERSE_TREES = [
+  [-36, -30], [-36, 10], [-31, 29], [-20, 36],
+  [36, -30], [36, 10], [31, 29], [20, 36],
+];
+
+export function isDeveloperUniverseWalkable(x, z, radius = 0.72) {
+  if (Math.abs(x) > 64 - radius || Math.abs(z) > 64 - radius) return false;
+  if (isDeveloperUniverseHouseBlocked(x, z, radius)) return false;
+  if (isDeveloperUniverseWater(x, z)) return false;
+  if (isDeveloperUniverseHorseBlocked(x, z, radius)) return false;
+
+  const pavilionX = Math.abs(x) <= 15 + radius;
+  const pavilionZ = z >= -41 - radius && z <= -27 + radius;
+  if (pavilionX && pavilionZ && !(Math.abs(x) < 3.2 + radius && z > -27)) return false;
+
+  for (const [cx, cz] of DEVELOPER_UNIVERSE_STATIONS) {
+    const dx = Math.abs(x - cx);
+    const dz = Math.abs(z - cz);
+    if (dx <= 3.1 + radius && dz <= 2.2 + radius) return false;
+  }
+
+  for (const [tx, tz] of DEVELOPER_UNIVERSE_TREES) {
+    if (Math.hypot(x - tx, z - tz) < 2.2 + radius) return false;
+  }
+  return true;
+}
+
+export function isDeveloperUniverseRoad(x, z) {
+  return Math.abs(z - 10) < 4 || Math.abs(x) < 4;
+}
+
+export const DEVELOPER_UNIVERSE_HOUSES = [
+  [-52, -46, 5, 4.5],
+  [-38, -50, 6, 5],
+  [-20, -54, 5, 4.5],
+  [20, -54, 5.5, 4.5],
+  [38, -50, 6, 5],
+  [52, -46, 5, 4.5],
+  [-58, 32, 5, 4.5],
+  [58, 32, 5, 4.5],
+];
+
+export function isDeveloperUniverseHouseBlocked(x, z, radius = 0.72) {
+  return DEVELOPER_UNIVERSE_HOUSES.some(([cx, cz, hw, hd]) => {
+    const dx = Math.abs(x - cx);
+    const dz = Math.abs(z - cz);
+    if (dx > hw + radius || dz > hd + radius) return false;
+    if (dx <= hw || dz <= hd) return true;
+    const ox = dx - hw;
+    const oz = dz - hd;
+    return ox * ox + oz * oz <= radius * radius;
+  });
+}
+
+export function isDeveloperUniverseWater(x, z) {
+  return Math.hypot(x - -46, z - 42) < 9;
+}
+
+export function isDeveloperUniverseHorseBlocked(x, z, radius = 0.72) {
+  return Math.hypot(x - 44, z - -18) < 3.2 + radius;
+}

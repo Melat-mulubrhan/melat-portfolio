@@ -1,16 +1,25 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import emailjs from '@emailjs/browser'
-import { identity } from '../data/portfolio.js'
 import { ArrowIcon } from './Icons.jsx'
 
 export default function ContactForm() {
+  const sendingRef = useRef(false)
   const [status, setStatus] = useState('')
   const [sending, setSending] = useState(false)
   const [statusType, setStatusType] = useState('')
 
   async function handleSubmit(event) {
     event.preventDefault()
+    if (sendingRef.current) return
+
     const form = event.currentTarget
+    setStatus('')
+    setStatusType('')
+
+    form.querySelectorAll('[name]').forEach((field) => {
+      field.setCustomValidity('')
+    })
+
     if (!form.checkValidity()) {
       form.reportValidity()
       return
@@ -22,47 +31,71 @@ export default function ContactForm() {
     const subject = String(data.get('subject') || '').trim()
     const message = String(data.get('message') || '').trim()
 
-    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID
-    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
-    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+    const requiredValues = [
+      [form.elements.namedItem('name'), 'name', name],
+      [form.elements.namedItem('email'), 'email', email],
+      [form.elements.namedItem('subject'), 'subject', subject],
+      [form.elements.namedItem('message'), 'message', message],
+    ]
 
-    if (!serviceId || !templateId || !publicKey) {
-      setStatusType('error')
-      setStatus('Email delivery is not configured yet. Please email Melat directly at melhadiya10@gmail.com.')
+    const emptyField = requiredValues.find(([, , value]) => !value)
+    if (emptyField) {
+      emptyField[0].setCustomValidity(`Please enter ${emptyField[1]}.`)
+      form.reportValidity()
       return
     }
 
+    const emailjsConfig = {
+      VITE_EMAILJS_SERVICE_ID: import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim(),
+      VITE_EMAILJS_TEMPLATE_ID: import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim(),
+      VITE_EMAILJS_PUBLIC_KEY: import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim(),
+    }
+    const missingConfig = Object.entries(emailjsConfig)
+      .filter(([, value]) => !value)
+      .map(([key]) => key)
+
+    if (missingConfig.length) {
+      console.error('[EmailJS] Missing Vite environment variables:', missingConfig)
+      setStatusType('error')
+      setStatus(
+        `The contact form is temporarily unavailable. Missing ${missingConfig.join(', ')}. Add them to .env.local and restart Vite.`
+      )
+      return
+    }
+
+    sendingRef.current = true
     setSending(true)
-    setStatus('')
-    setStatusType('')
 
     try {
       await emailjs.send(
-        serviceId,
-        templateId,
+        emailjsConfig.VITE_EMAILJS_SERVICE_ID,
+        emailjsConfig.VITE_EMAILJS_TEMPLATE_ID,
         {
           from_name: name,
           from_email: email,
           reply_to: email,
           subject,
           message,
-          to_email: identity.email,
         },
-        { publicKey }
+        { publicKey: emailjsConfig.VITE_EMAILJS_PUBLIC_KEY }
       )
       setStatusType('success')
       setStatus('Thanks! Your message was sent successfully.')
       form.reset()
     } catch (error) {
+      console.error('[EmailJS] Full error:', error)
+      console.error('[EmailJS] Status:', error?.status)
+      console.error('[EmailJS] Text:', error?.text)
       setStatusType('error')
-      setStatus('Sorry, your message could not be sent right now. Please try again or email melhadiya10@gmail.com directly.')
+      setStatus(error?.text || 'Message could not be sent.')
     } finally {
+      sendingRef.current = false
       setSending(false)
     }
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
+    <form className="contact-form" onSubmit={handleSubmit} aria-busy={sending}>
       <div className="form-heading">
         <div>
           <span className="form-index">CLIENT-SIDE VALIDATION</span>

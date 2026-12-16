@@ -20,12 +20,14 @@ The portfolio links to the provided email address and GitHub profile; LinkedIn a
 
 ## Email delivery setup
 
-The contact form uses EmailJS. Create an EmailJS account and email service, then create a template containing variables for `from_name`, `from_email`, `reply_to`, `subject`, `message`, and `to_email`.
+The contact form uses EmailJS. Create an EmailJS account and email service, then create a template with variables for `from_name`, `from_email`, `reply_to`, `subject`, and `message`. Set the template's **To Email** to `melhadiya10@gmail.com` in the EmailJS dashboard.
 
-Copy `.env.example` to `.env.local` and fill in:
+Copy `.env.example` to `.env.local` and replace its placeholders:
 
-- `VITE_EMAILJS_SERVICE_ID`
-- `VITE_EMAILJS_TEMPLATE_ID`
-- `VITE_EMAILJS_PUBLIC_KEY`
+```dotenv
+VITE_EMAILJS_SERVICE_ID=your_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_template_id
+VITE_EMAILJS_PUBLIC_KEY=your_public_key
+```
 
-Restart `npm run dev` after changing environment variables. Keep private service credentials out of frontend code and GitHub. The EmailJS public key is intentionally safe to use in browser configuration. Configure EmailJS allowed origins and template restrictions in the EmailJS dashboard.
+Set the same three variables in Netlify under **Site configuration → Environment variables**, then redeploy. Restart `npm run dev` after changing local environment variables. The EmailJS public key is intended for browser use; never put an EmailJS private key or other secret in a `VITE_` variable. Configure allowed origins in the EmailJS dashboard.

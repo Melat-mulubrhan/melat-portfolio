@@ -9,7 +9,8 @@ import {
   CopyIcon,
   GitHubIcon,
   LinkedInIcon,
-  MailIcon
+  MailIcon,
+  PhoneIcon
 } from '../components/Icons.jsx'
 
 export default function Contact() {
@@ -72,6 +73,22 @@ export default function Contact() {
               </button>
               <a className="option-link" href={`mailto:${identity.email}`}>
                 <span>Email me</span>
+                <ArrowIcon diagonal />
+              </a>
+            </div>
+          </div>
+
+          <div className="contact-option">
+            <span className="contact-option-icon" aria-hidden="true">
+              <PhoneIcon size={16} />
+            </span>
+            <div className="contact-option-meta">
+              <strong>Phone</strong>
+              <small>{identity.phone}</small>
+            </div>
+            <div className="contact-option-actions">
+              <a className="option-link" href={identity.phoneHref}>
+                <span>Call Melat</span>
                 <ArrowIcon diagonal />
               </a>
             </div>

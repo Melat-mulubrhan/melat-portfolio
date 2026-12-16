@@ -12,6 +12,11 @@ import {
   isOnRoad,
   isWorldWalkable,
   isHouseWalkable,
+  isDeveloperUniverseWalkable,
+  isDeveloperUniverseRoad,
+  isDeveloperUniverseHouseBlocked,
+  isDeveloperUniverseWater,
+  isDeveloperUniverseHorseBlocked,
 } from './worldNavigation.js';
 
 describe('3D world navigation', () => {
@@ -79,5 +84,32 @@ describe('3D world navigation', () => {
     expect(isHouseWalkable(-12.9, 0, 0.72, { workroom: false })).toBe(false);
     expect(isHouseWalkable(-12.9, 0, 0.72, { workroom: true })).toBe(true);
     expect(isHouseWalkable(-8.2, 4.2)).toBe(false);
+  });
+
+  it('keeps the developer universe inside bounds and outside stations, trees and pavilion walls', () => {
+    expect(isDeveloperUniverseWalkable(0, 28)).toBe(true);
+    expect(isDeveloperUniverseWalkable(-23, -5)).toBe(false);
+    expect(isDeveloperUniverseWalkable(-36, -30)).toBe(false);
+    expect(isDeveloperUniverseWalkable(49, 0)).toBe(true);
+    expect(isDeveloperUniverseWalkable(65, 0)).toBe(false);
+    expect(isDeveloperUniverseWalkable(0, -34)).toBe(false);
+    expect(isDeveloperUniverseWalkable(0, -29)).toBe(false);
+    expect(isDeveloperUniverseWalkable(0, -26)).toBe(true);
+  });
+
+  it('provides an illuminated central road for the visitor car', () => {
+    expect(isDeveloperUniverseRoad(0, 34)).toBe(true);
+    expect(isDeveloperUniverseRoad(0, 10)).toBe(true);
+    expect(isDeveloperUniverseRoad(20, 10)).toBe(true);
+    expect(isDeveloperUniverseRoad(20, 20)).toBe(false);
+  });
+
+  it('blocks colorful houses, pond water and the horse without blocking roads', () => {
+    expect(isDeveloperUniverseHouseBlocked(-52, -46)).toBe(true);
+    expect(isDeveloperUniverseHouseBlocked(0, 10)).toBe(false);
+    expect(isDeveloperUniverseWater(-46, 42)).toBe(true);
+    expect(isDeveloperUniverseWater(0, 10)).toBe(false);
+    expect(isDeveloperUniverseHorseBlocked(44, -18)).toBe(true);
+    expect(isDeveloperUniverseHorseBlocked(0, 10)).toBe(false);
   });
 });
