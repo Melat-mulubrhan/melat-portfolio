@@ -1,33 +1,40 @@
-# Melat Mulubrihan — Portfolio
+ # Melat Mulubrhan | Portfolio
 
-Responsive React + JavaScript portfolio built with Vite. All portfolio content is static and there is no backend or persistence.
+A personal portfolio showcasing my journey as a Software Engineering student, my technical skills, and the projects I build.
 
-## Run locally
+🌐 **Live Portfolio:** https://melat-portfolio-2026.netlify.app/
 
-```sh
+## About
+
+I'm a Software Engineering student passionate about web development and building practical, user-friendly applications. This portfolio highlights my projects, experience, skills, and ongoing growth as a developer.
+
+## Features
+
+- Responsive design for desktop and mobile
+- Interactive project showcase
+- Project details and technology stacks
+- Skills and experience sections
+- Contact form
+
+## Built With
+
+- React
+- JavaScript
+- Vite
+- CSS
+- Bootstrap
+
+## Run Locally
+
+```bash
+git clone https://github.com/Melat-mulubrhan/melat-portfolio.git
+cd melat-portfolio
 npm install
 npm run dev
 ```
 
-## Checks
+## Connect With Me
 
-```sh
-npm test
-npm run build
-```
-
-The portfolio links to the provided email address and GitHub profile; LinkedIn and project repository links remain placeholders until provided. Project technology stacks are marked as unspecified rather than guessed.
-
-## Email delivery setup
-
-The contact form uses EmailJS. Create an EmailJS account and email service, then create a template with variables for `from_name`, `from_email`, `reply_to`, `subject`, and `message`. Set the template's **To Email** to `melhadiya10@gmail.com` in the EmailJS dashboard.
-
-Copy `.env.example` to `.env.local` and replace its placeholders:
-
-```dotenv
-VITE_EMAILJS_SERVICE_ID=your_service_id
-VITE_EMAILJS_TEMPLATE_ID=your_template_id
-VITE_EMAILJS_PUBLIC_KEY=your_public_key
-```
-
-Set the same three variables in Netlify under **Site configuration → Environment variables**, then redeploy. Restart `npm run dev` after changing local environment variables. The EmailJS public key is intended for browser use; never put an EmailJS private key or other secret in a `VITE_` variable. Configure allowed origins in the EmailJS dashboard.
+- **GitHub:** https://github.com/Melat-mulubrhan
+- **LinkedIn:** https://linkedin.com/in/melat-mulubrhan-557605448
+- **Email:** melhadiya10@gmail.com
