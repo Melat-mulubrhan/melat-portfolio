@@ -2,6 +2,10 @@ import { useRef, useState } from 'react'
 import emailjs from '@emailjs/browser'
 import { ArrowIcon } from './Icons.jsx'
 
+const SUCCESS_MESSAGE = 'Thank you! Your message has been sent successfully.'
+const FAILURE_MESSAGE =
+  'Thank you for contacting me. Your message could not be submitted right now. Please try again later.'
+
 export default function ContactForm() {
   const sendingRef = useRef(false)
   const [status, setStatus] = useState('')
@@ -57,9 +61,7 @@ export default function ContactForm() {
     if (missingConfig.length) {
       console.error('[EmailJS] Missing Vite environment variables:', missingConfig)
       setStatusType('error')
-      setStatus(
-        `The contact form is temporarily unavailable. Missing ${missingConfig.join(', ')}. Add them to .env.local and restart Vite.`
-      )
+      setStatus(FAILURE_MESSAGE)
       return
     }
 
@@ -80,14 +82,14 @@ export default function ContactForm() {
         { publicKey: emailjsConfig.VITE_EMAILJS_PUBLIC_KEY }
       )
       setStatusType('success')
-      setStatus('Thanks! Your message was sent successfully.')
+      setStatus(SUCCESS_MESSAGE)
       form.reset()
     } catch (error) {
       console.error('[EmailJS] Full error:', error)
       console.error('[EmailJS] Status:', error?.status)
       console.error('[EmailJS] Text:', error?.text)
       setStatusType('error')
-      setStatus(error?.text || 'Message could not be sent.')
+      setStatus(FAILURE_MESSAGE)
     } finally {
       sendingRef.current = false
       setSending(false)

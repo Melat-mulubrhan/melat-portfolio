@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitForElementToBeRemoved, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import App from './App.jsx'
 
 vi.mock('./components/digital-world/DigitalWorld.jsx', () => ({
@@ -156,6 +156,10 @@ describe('MELAT — Beyond the Code Portfolio', () => {
   })
 
   it('validates required contact fields and reports missing EmailJS configuration', async () => {
+    vi.stubEnv('VITE_EMAILJS_SERVICE_ID', '')
+    vi.stubEnv('VITE_EMAILJS_TEMPLATE_ID', '')
+    vi.stubEnv('VITE_EMAILJS_PUBLIC_KEY', '')
+    onTestFinished(() => vi.unstubAllEnvs())
     const user = userEvent.setup()
     render(<App />)
 
@@ -171,8 +175,8 @@ describe('MELAT — Beyond the Code Portfolio', () => {
     await user.type(within(form).getByLabelText(/message/i), 'Hello Melat')
     await user.click(screen.getByRole('button', { name: /send message/i }))
 
-    expect(screen.getByRole('status')).toHaveTextContent(/temporarily unavailable/i)
-    expect(screen.getByRole('status')).toHaveTextContent('VITE_EMAILJS_SERVICE_ID')
+    expect(screen.getByRole('status')).toHaveTextContent(/could not be submitted right now/i)
+    expect(screen.getByRole('status')).not.toHaveTextContent(/VITE_EMAILJS/)
     expect(screen.getByRole('status')).not.toHaveTextContent(/sent successfully/i)
   })
 })

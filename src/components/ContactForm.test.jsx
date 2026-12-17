@@ -56,9 +56,10 @@ describe('ContactForm delivery', () => {
     await user.type(screen.getByLabelText(/message/i), 'Hello Melat')
     await user.click(screen.getByRole('button', { name: /send message/i }))
 
-    expect(screen.getByRole('status')).toHaveTextContent('VITE_EMAILJS_SERVICE_ID')
-    expect(screen.getByRole('status')).toHaveTextContent('VITE_EMAILJS_TEMPLATE_ID')
-    expect(screen.getByRole('status')).toHaveTextContent('VITE_EMAILJS_PUBLIC_KEY')
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Thank you for contacting me. Your message could not be submitted right now. Please try again later.'
+    )
+    expect(screen.getByRole('status')).not.toHaveTextContent(/VITE_EMAILJS/)
     expect(consoleError).toHaveBeenCalledWith(
       '[EmailJS] Missing Vite environment variables:',
       ['VITE_EMAILJS_SERVICE_ID', 'VITE_EMAILJS_TEMPLATE_ID', 'VITE_EMAILJS_PUBLIC_KEY']
@@ -81,7 +82,7 @@ describe('ContactForm delivery', () => {
     await user.type(screen.getByLabelText(/message/i), 'Hello Melat')
     await user.click(screen.getByRole('button', { name: /send message/i }))
 
-    expect(await screen.findByText(/message was sent successfully/i)).toBeInTheDocument()
+    expect(await screen.findByText('Thank you! Your message has been sent successfully.')).toBeInTheDocument()
     expect(emailjs.send).toHaveBeenCalledWith(
       'service-test',
       'template-test',
@@ -96,7 +97,7 @@ describe('ContactForm delivery', () => {
     )
   })
 
-  it('logs the actual EmailJS rejection for debugging', async () => {
+  it('shows a friendly failure message and logs the actual EmailJS rejection', async () => {
     vi.stubEnv('VITE_EMAILJS_SERVICE_ID', 'service-test')
     vi.stubEnv('VITE_EMAILJS_TEMPLATE_ID', 'template-test')
     vi.stubEnv('VITE_EMAILJS_PUBLIC_KEY', 'public-test')
@@ -112,7 +113,10 @@ describe('ContactForm delivery', () => {
     await user.type(screen.getByLabelText(/message/i), 'Hello Melat')
     await user.click(screen.getByRole('button', { name: /send message/i }))
 
-    expect(await screen.findByText('The service ID is invalid')).toBeInTheDocument()
+    expect(
+      await screen.findByText('Thank you for contacting me. Your message could not be submitted right now. Please try again later.')
+    ).toBeInTheDocument()
+    expect(screen.queryByText('The service ID is invalid')).not.toBeInTheDocument()
     expect(consoleError).toHaveBeenNthCalledWith(1, '[EmailJS] Full error:', error)
     expect(consoleError).toHaveBeenNthCalledWith(2, '[EmailJS] Status:', 400)
     expect(consoleError).toHaveBeenNthCalledWith(3, '[EmailJS] Text:', 'The service ID is invalid')
@@ -144,6 +148,6 @@ describe('ContactForm delivery', () => {
     expect(emailjs.send).toHaveBeenCalledTimes(1)
 
     resolveSend({ status: 200, text: 'OK' })
-    expect(await screen.findByText(/message was sent successfully/i)).toBeInTheDocument()
+    expect(await screen.findByText('Thank you! Your message has been sent successfully.')).toBeInTheDocument()
   })
 })
